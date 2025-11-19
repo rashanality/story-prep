@@ -1,0 +1,142 @@
+.container {
+    margin-top: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.clockContainer {
+    text-align: center;
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05));
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    border-radius: var(--radius-lg);
+}
+
+.clockLabel {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: var(--spacing-xs);
+}
+
+.clockValue {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+}
+
+.clockSub {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.logButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 10px 25px -5px var(--primary-glow);
+    position: relative;
+    overflow: hidden;
+}
+
+.logButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px -5px var(--primary-glow);
+}
+
+.logButton:active {
+    transform: scale(0.98);
+}
+
+.logIcon {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.logText {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.logSub {
+    font-size: 0.875rem;
+    opacity: 0.9;
+}
+
+.timeline {
+    margin-top: var(--spacing-md);
+}
+
+.timelineHeading {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.emptyTimeline {
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.timelineList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    position: relative;
+    padding-left: var(--spacing-md);
+    border-left: 2px solid var(--surface-highlight);
+}
+
+.timelineItem {
+    position: relative;
+}
+
+.timelineItem::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--spacing-md) - 5px);
+    top: 0.5rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 4px var(--background);
+}
+
+.timelineDate {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.timelineContent {
+    background: var(--surface);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.timelineTitle {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.timelineDuration {
+    font-size: 0.75rem;
+    color: var(--success);
+}

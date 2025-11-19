@@ -1,0 +1,38 @@
+.container {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: rgba(56, 189, 248, 0.05);
+    /* Primary tint */
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.heading {
+    font-size: 1rem;
+    color: var(--primary);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+}
+
+.bookTitle {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.reason {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}

@@ -1,66 +1,118 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useEffect } from "react";
+import RoleSelector, { Role } from "./components/RoleSelector";
+import PromptGenerator from "./components/PromptGenerator";
+import BookSearch from "./components/BookSearch";
+import Library, { Book } from "./components/Library";
+import Suggestions from "./components/Suggestions";
+import SharedHistory from "./components/SharedHistory";
 import styles from "./page.module.css";
 
+interface Session {
+  id: string;
+  date: string;
+  durationMinutes: number;
+  bookTitle?: string;
+}
+
 export default function Home() {
+  const [activeTab, setActiveTab] = useState<"prep" | "hub" | "history">("prep");
+  const [role, setRole] = useState<Role | null>(null);
+  const [library, setLibrary] = useState<Book[]>([]);
+  const [sessions, setSessions] = useState<Session[]>([]);
+  const [mounted, setMounted] = useState(false);
+
+  // Load data from localStorage on mount
+  useEffect(() => {
+    setMounted(true);
+    const savedRole = localStorage.getItem("storyPrep_role");
+    const savedLibrary = localStorage.getItem("storyPrep_library");
+    const savedSessions = localStorage.getItem("storyPrep_sessions");
+
+    if (savedRole) setRole(JSON.parse(savedRole));
+    if (savedLibrary) setLibrary(JSON.parse(savedLibrary));
+    if (savedSessions) setSessions(JSON.parse(savedSessions));
+  }, []);
+
+  // Save data to localStorage whenever it changes
+  useEffect(() => {
+    if (!mounted) return;
+    if (role) localStorage.setItem("storyPrep_role", JSON.stringify(role));
+    localStorage.setItem("storyPrep_library", JSON.stringify(library));
+    localStorage.setItem("storyPrep_sessions", JSON.stringify(sessions));
+  }, [role, library, sessions, mounted]);
+
+  const handleAddBook = (book: Book) => {
+    if (!library.find((b) => b.key === book.key)) {
+      setLibrary([book, ...library]);
+    }
+  };
+
+  const handleRemoveBook = (key: string) => {
+    setLibrary(library.filter((b) => b.key !== key));
+  };
+
+  const handleLogSession = () => {
+    const newSession: Session = {
+      id: Date.now().toString(),
+      date: new Date().toISOString(),
+      durationMinutes: 5,
+      bookTitle: library.length > 0 ? library[0].title : "Story Time",
+    };
+    setSessions([newSession, ...sessions]);
+  };
+
+  if (!mounted) return null;
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className={styles.main}>
+      <header className={styles.header}>
+        <h1 className={styles.logo}>StoryPrep</h1>
+        <nav className={styles.nav}>
+          <button
+            className={`${styles.navItem} ${activeTab === "prep" ? styles.active : ""}`}
+            onClick={() => setActiveTab("prep")}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Prep
+          </button>
+          <button
+            className={`${styles.navItem} ${activeTab === "hub" ? styles.active : ""}`}
+            onClick={() => setActiveTab("hub")}
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Hub
+          </button>
+          <button
+            className={`${styles.navItem} ${activeTab === "history" ? styles.active : ""}`}
+            onClick={() => setActiveTab("history")}
+          >
+            History
+          </button>
+        </nav>
+      </header>
+
+      <div className={styles.content}>
+        {activeTab === "prep" && (
+          <div className="animate-fade-in">
+            <RoleSelector onSelect={setRole} />
+            <PromptGenerator role={role} />
+          </div>
+        )}
+
+        {activeTab === "hub" && (
+          <div className="animate-fade-in">
+            <Suggestions role={role} />
+            <BookSearch onAddBook={handleAddBook} />
+            <Library books={library} onRemoveBook={handleRemoveBook} />
+          </div>
+        )}
+
+        {activeTab === "history" && (
+          <div className="animate-fade-in">
+            <SharedHistory sessions={sessions} onLogSession={handleLogSession} />
+          </div>
+        )}
+      </div>
+    </main>
   );
 }
