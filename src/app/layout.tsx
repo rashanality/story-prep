@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "5-Minute Story Prep",
+  title: "Dad's Story Prep",
   description: "Maximize the benefits of father-child reading.",
 };
 

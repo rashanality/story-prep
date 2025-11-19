@@ -20,10 +20,15 @@
 .logo {
   font-size: 1.5rem;
   font-weight: 800;
-  background: linear-gradient(to right, var(--primary), var(--secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
   letter-spacing: -0.03em;
+}
+
+.logoIcon {
+  font-size: 1.75rem;
 }
 
 .nav {

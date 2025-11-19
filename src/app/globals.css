@@ -1,37 +1,46 @@
 :root {
-  /* Deep, Premium Backgrounds */
-  --background: #0f172a; /* Slate 900 */
-  --surface: #1e293b;    /* Slate 800 */
-  --surface-highlight: #334155; /* Slate 700 */
-  
+  /* Deep, Premium Backgrounds - Navy Theme */
+  --background: #0f172a;
+  /* Slate 900 */
+  --surface: #1e293b;
+  /* Slate 800 */
+  --surface-highlight: #334155;
+  /* Slate 700 */
+
   /* Text Colors */
-  --text-primary: #f8fafc; /* Slate 50 */
-  --text-secondary: #94a3b8; /* Slate 400 */
-  --text-accent: #38bdf8; /* Sky 400 */
-  
+  --text-primary: #f8fafc;
+  /* Slate 50 */
+  --text-secondary: #94a3b8;
+  /* Slate 400 */
+  --text-accent: #f59e0b;
+  /* Amber 500 */
+
   /* Brand Colors */
-  --primary: #38bdf8; /* Sky 400 */
-  --primary-glow: rgba(56, 189, 248, 0.3);
-  --secondary: #818cf8; /* Indigo 400 */
-  --accent: #fbbf24; /* Amber 400 */
-  
+  --primary: #f59e0b;
+  /* Amber 500 */
+  --primary-glow: rgba(245, 158, 11, 0.3);
+  --secondary: #3b82f6;
+  /* Blue 500 */
+  --accent: #f59e0b;
+  /* Amber 500 */
+
   /* Functional Colors */
   --success: #4ade80;
   --error: #f87171;
-  
+
   /* Spacing */
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
   --spacing-md: 1.5rem;
   --spacing-lg: 2rem;
   --spacing-xl: 3rem;
-  
+
   /* Radius */
   --radius-sm: 0.5rem;
   --radius-md: 1rem;
   --radius-lg: 1.5rem;
   --radius-full: 9999px;
-  
+
   /* Transitions */
   --transition-fast: 0.2s ease;
   --transition-medium: 0.3s ease;
@@ -59,15 +68,28 @@ a {
 }
 
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
-h1 { font-size: 2.5rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.5rem; }
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
 
 p {
   line-height: 1.6;
@@ -77,7 +99,8 @@ p {
 /* Utilities */
 .container {
   width: 100%;
-  max-width: 600px; /* Mobile-first focus */
+  max-width: 600px;
+  /* Mobile-first focus */
   margin: 0 auto;
   padding: var(--spacing-md);
 }
@@ -126,8 +149,15 @@ p {
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-in {

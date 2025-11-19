@@ -7,6 +7,7 @@ import BookSearch from "./components/BookSearch";
 import Library, { Book } from "./components/Library";
 import Suggestions from "./components/Suggestions";
 import SharedHistory from "./components/SharedHistory";
+import Research from "./components/Research";
 import styles from "./page.module.css";
 
 interface Session {
@@ -17,7 +18,7 @@ interface Session {
 }
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<"prep" | "hub" | "history">("prep");
+  const [activeTab, setActiveTab] = useState<"prep" | "hub" | "history" | "research">("prep");
   const [role, setRole] = useState<Role | null>(null);
   const [library, setLibrary] = useState<Book[]>([]);
   const [sessions, setSessions] = useState<Session[]>([]);
@@ -68,7 +69,9 @@ export default function Home() {
   return (
     <main className={styles.main}>
       <header className={styles.header}>
-        <h1 className={styles.logo}>StoryPrep</h1>
+        <h1 className={styles.logo}>
+          <span className={styles.logoIcon}>🐻</span> Dad's Story Prep
+        </h1>
         <nav className={styles.nav}>
           <button
             className={`${styles.navItem} ${activeTab === "prep" ? styles.active : ""}`}
@@ -87,6 +90,12 @@ export default function Home() {
             onClick={() => setActiveTab("history")}
           >
             History
+          </button>
+          <button
+            className={`${styles.navItem} ${activeTab === "research" ? styles.active : ""}`}
+            onClick={() => setActiveTab("research")}
+          >
+            Why?
           </button>
         </nav>
       </header>
@@ -110,6 +119,12 @@ export default function Home() {
         {activeTab === "history" && (
           <div className="animate-fade-in">
             <SharedHistory sessions={sessions} onLogSession={handleLogSession} />
+          </div>
+        )}
+
+        {activeTab === "research" && (
+          <div className="animate-fade-in">
+            <Research />
           </div>
         )}
       </div>
